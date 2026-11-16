@@ -1,6 +1,8 @@
 1.14.3 - Unreleased
 -------------------
 
+- feat: :class:`.VersionedDimension` maintains date-versioned dimension tables with half-open (``[valid_from, valid_to)``) effective intervals and deletion markers, and :meth:`.VersionedDimension.enrich` builds the historically correct wide table by attributing each order to the version in force on its business date.
+- feat: :class:`.HistoricalLinker` provides two-source correction entry points (version backfill, re-date, delete, and order corrections), recomputing only the affected business keys. Conflicting ``(key, effective date)`` corrections reject the whole batch with :class:`.VersionConflictError`; unmatched or undated orders are retained with an explanatory status.
 - feat: :class:`.Median`, :class:`.Percentiles`, :class:`.Quartiles`, :class:`.Quintiles`, :class:`.Deciles` and :class:`.IQR` can be applied to :class:`.TimeDelta` columns, like :class:`.Sum` and :class:`.Mean`.
 - fix: :meth:`.Table.distinct` now deduplicates rows when ``key`` is a sequence of column names.
 - fix: :class:`.Rank` ranks null values last when ``reverse=True``.

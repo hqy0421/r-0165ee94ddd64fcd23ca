@@ -8,6 +8,8 @@ from agate.exceptions import *
 # import agate.fixed as fixed
 from agate.mapped_sequence import MappedSequence
 from agate.rows import Row
+from agate.scd import (DELETED_COLUMN, STATUS_DELETED, STATUS_MATCHED, STATUS_MISSING_DATE, STATUS_NOT_FOUND,
+                       HistoricalLinker, VersionedDimension)
 from agate.table import Table
 from agate.tableset import TableSet
 from agate.testcase import AgateTestCase
